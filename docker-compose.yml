@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+  # 1. PostgreSQL Database
+  db:
+    image: postgres:15-alpine
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: super_secure_password_change_me
+      POSTGRES_DB: mangafed
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  # 2. IPFS Node (Kubo)
+  ipfs:
+    image: ipfs/kubo:latest
+    restart: always
+    ports:
+      - "4001:4001"       # Swarm TCP (Must be open on your VPS firewall)
+      - "4001:4001/udp"   # Swarm UDP
+      - "5001:5001"       # RPC API (Internal only)
+      - "8080:8080"       # Local Gateway (Internal only)
+    volumes:
+      - ipfs_path:/data/ipfs
+
+  # 3. Go Backend (ActivityPub API)
+  backend:
+    build: .
+    restart: always
+    environment:
+      - DATABASE_URL=postgres://postgres:super_secure_password_change_me@db:5432/mangafed?sslmode=disable
+      - IPFS_URL=ipfs:5001
+      - PORT=8081
+    ports:
+      - "8081:8081"
+    depends_on:
+      - db
+      - ipfs
+
+  # 4. SvelteKit Frontend (The Website)
+  frontend:
+    build: ./frontend
+    restart: always
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
+  ipfs_path:
