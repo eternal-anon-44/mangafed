@@ -21,7 +21,7 @@ MangaFed is the alternative. It is an open-source engine that allows scanlation 
 ### Quickstart
 You need Docker installed.
 
-1. `git clone https://github.com/YOUR_USERNAME/mangafed.git`
+1. `git clone https://github.com/eternal-anon-44/mangafed.git`
 2. `cd mangafed`
 3. `docker compose up --build -d`
 4. Open http://localhost:5173 
