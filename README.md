@@ -27,11 +27,4 @@ You need Docker installed.
 4. Open http://localhost:5173 
 5. Access the Admin panel at http://localhost:5173/admin to fetch MU metadata and mint series.
 
-*Note: Genesis Series #1 (UUID: 44444444-4444-4444-4444-444444444444) is permanently hardcoded into the database initialization as Yotsuba to!.*
-
-### The Handoff
-I built the engine. The IPFS extraction pipeline, the PostgreSQL database, the MangaUpdates auto-filler, and the ActivityPub skeleton all work. 
-
-But I am a backend dev, and the UI is a barebones Svelte prototype. The API also needs proper JWT authentication before anyone puts it on a live server. 
-
-I'm throwing the keys to the community. Fork it. Rip out the basic UI and build a real reader. Add auth. Finish the ActivityPub outbox signature verification. Build a library they can't kill.
+Do what you want with this.
