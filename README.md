@@ -1,30 +1,29 @@
-# MangaFed
+had a little too much adderall one night and made… whatever this is
 
-A decentralized, federated, IPFS-backed manga network built to stop the DMCA whack-a-mole.
+# Mangafed
 
-Centralized scanlation platforms are a dead end. Aggregators steal rips and plaster them with ads, Tachiyomi extensions get nuked by Kakao, and major hubs inevitably run out of server funds or get targeted by Shueisha's lawyers. 
+centralized manga sites are a dead end. aggregators are ad-riddled parasites, tachiyomi got nuked by kakao, and shueisha's lawyers inevitably DMCA every major hub to death.
 
-MangaFed is the alternative. It is an open-source engine that allows scanlation groups and archivists to run their own lightweight, federated nodes. There is no central server to kill. 
+we need something better. an open-source, federated, IPFS-backed engine for scanlators and archivists. no central server for corpos to kill. 
 
-### Architecture
-1. **Decentralized Storage:** When a scanlator uploads a chapter `.zip`, the Go backend extracts it and pins the images directly to a local IPFS (Kubo) node. 
-2. **Federation (ActivityPub):** The server generates a lightweight JSON-LD `Announce` activity containing the manga metadata and the IPFS CID, broadcasting it to other MangaFed nodes using the Fediverse protocols.
-3. **P2P Reading:** The SvelteKit frontend fetches the IPFS hashes from the database and loads the images directly from the decentralized IPFS swarm. Bandwidth costs for node operators drop to near zero.
+1. upload chapter `.zip`
+2. Go backend extracts and pins images to a local IPFS node
+3. server broadcasts ActivityPub JSON-LD with metadata + CIDs to the fediverse
+4. SvelteKit frontend loads images direct from the P2P swarm
+5. node bandwidth costs drop to literal**** zero
 
-### Tech Stack
-* **Backend:** Go (Gin Framework)
-* **Frontend:** SvelteKit (Svelte 5 Runes)
-* **Database:** PostgreSQL
-* **Storage:** IPFS (Kubo)
-* **Infrastructure:** Docker & Docker Compose
+(*not literally, duh. idiot.)
 
-### Quickstart
-You need Docker installed.
+stack is Go, Svelte 5, Postgres, and IPFS. 
 
-1. `git clone https://github.com/eternal-anon-44/mangafed.git`
-2. `cd mangafed`
-3. `docker compose up --build -d`
-4. Open http://localhost:5173 
-5. Access the Admin panel at http://localhost:5173/admin to fetch MU metadata and mint series.
+just use docker:
 
-Do what you want with this.
+```text
+git clone [https://github.com/eternal-anon-44/mangafed.git](https://github.com/eternal-anon-44/mangafed.git)
+cd mangafed
+docker compose up --build -d
+```
+
+app is on http://localhost:5173. admin panel is at /admin to pull MU metadata and mint series.
+do whatever the fuck you want with it.
+
